@@ -33,6 +33,17 @@
     if (p) p.textContent = points();
     if (s) s.textContent = streak();
     if (n) n.textContent = Object.keys(state.days).filter(function (k) { return state.days[k].length; }).length;
+    var total = document.querySelectorAll('[data-task]').length;
+    var done = day.length;
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    var ring = document.querySelector('[data-ring]');
+    if (ring) ring.style.strokeDashoffset = String(327 - 327 * pct / 100);
+    var pc = document.querySelector('[data-percent]');
+    if (pc) pc.textContent = pct + '%';
+    var cn = document.querySelector('[data-count]');
+    if (cn) cn.textContent = done + '/' + total;
+    var note = document.querySelector('[data-hero-note]');
+    if (note) note.textContent = pct === 100 ? 'ഇന്നത്തെ എല്ലാ ചെക്ക്-ഇൻ പൂർത്തിയായി. അൽഹംദുലില്ലാഹ്.' : pct === 0 ? 'ഇന്ന് ആരംഭിക്കാം. ആദ്യത്തെ കാര്യം ടിക്ക് ചെയ്യൂ.' : 'ഇന്ന് ' + done + ' കാര്യം പൂർത്തിയായി, ' + (total - done) + ' ബാക്കി.';
   }
   document.addEventListener('change', function (e) {
     var box = e.target.closest ? e.target.closest('[data-task]') : null;
