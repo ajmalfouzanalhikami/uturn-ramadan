@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Uturn Ramadan Tracker | റമദാൻ ട്രാക്കർ</title>
 <meta name="description" content="Uturn Ramadan Tracker: daily prayers, Quran, dhikr, taraweeh, charity check-in with points, streaks and leaderboard for men, women and kids.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Amiri:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<style>html{background:#061a14}body{margin:0;background:#061a14;color:#f4fbf7;font-family:system-ui,sans-serif}main,footer,section{opacity:1!important;visibility:visible!important}#bootMsg{margin:1rem;padding:1rem;border:1px solid #e8c97a;border-radius:16px;text-align:center}</style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#061a14">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4"><link rel="stylesheet" href="assets/ux.css?v=4">
 </head>
 <body data-section="men"><a class="skip" href="#main">ഉള്ളടക്കത്തിലേക്ക്</a>
 <div class="sky" aria-hidden="true"><div class="stars"></div><div class="stars stars2"></div><div class="crescent"></div><div class="glow glow-a"></div><div class="glow glow-b"></div></div>
@@ -23,7 +24,7 @@
   </div>
 </header>
 
-<main id="main"><span id="top"></span>
+<main id="main"><div id="bootMsg">Uturn Ramadan Tracker loading… കുറച്ച് നിമിഷം കാത്തിരിക്കൂ.</div><noscript><div id="bootMsg">JavaScript on ആക്കിയാൽ tracker ഉപയോഗിക്കാം.</div></noscript><span id="top"></span>
   <nav class="section-switch" aria-label="Sections">
     <button class="section-btn" data-go="men" type="button"><span class="sb-icon">🕌</span><span data-i18n="men">പുരുഷന്മാർ</span><small>Men</small></button>
     <button class="section-btn" data-go="women" type="button"><span class="sb-icon">🌸</span><span data-i18n="women">സ്ത്രീകൾ</span><small>Women</small></button>
@@ -183,6 +184,7 @@
   <div class="row center-row"><button id="installNow" class="btn gold" type="button"></button><button id="installLater" class="btn" type="button"></button></div>
 </div>
 
-<script src="assets/app.js?v=3" defer></script>
-<!--UX2026--><link rel="stylesheet" href="assets/ux.css?v=3"><script defer src="assets/ux.js?v=3"></script></body>
+<script>setTimeout(function(){if(!window.__uturnBooted){var b=document.getElementById('bootMsg');if(b)b.innerHTML='Loading വൈകുന്നു. <button type="button" onclick="location.reload()">വീണ്ടും ശ്രമിക്കൂ</button>';}},7000);</script>
+<script src="assets/app.js?v=4" defer onerror="var b=document.getElementById('bootMsg');if(b)b.textContent='Tracker load ആയില്ല. Internet പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.'"></script>
+<script defer src="assets/ux.js?v=4"></script></body>
 </html>

@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let lang=localStorage.getItem('uturn-lang')||'ml'; if(lang!=='ml'&&lang!=='en')lang='ml';
+let lang='ml';try{lang=localStorage.getItem('uturn-lang')||'ml';}catch(e){} if(lang!=='ml'&&lang!=='en')lang='ml';
 const I18N={
 ml:{brandSub:'റമദാൻ ട്രാക്കർ',share:'Share',men:'പുരുഷന്മാർ',women:'സ്ത്രീകൾ',kids:'കുട്ടികൾ',overall:'എല്ലാവരും',title:'റമദാൻ യാത്ര ഒന്നിച്ച്',lede:'ഓരോ ദിവസവും check-in ചെയ്യൂ, points നേടൂ, streak നിലനിർത്തൂ. 500+ പേർക്ക് ഒന്നിച്ച് പങ്കെടുക്കാം.',demo:'Demo mode: data ഈ device-ൽ മാത്രം',days:'ദിവസം',hours:'മണിക്കൂർ',mins:'മിനിറ്റ്',secs:'സെക്കൻഡ്',participants:'പങ്കെടുക്കുന്നവർ',todayCheckins:'ഇന്നത്തെ check-ins',totalPoints:'ആകെ points',joinTitle:'പങ്കെടുക്കൂ',joinSub:'പേര് മതി. Password വേണ്ട.',name:'പേര്',category:'വിഭാഗം',parent:'രക്ഷിതാവിന്റെ പേര് (optional)',phone:'WhatsApp (optional, public അല്ല)',teamCode:'Team code (optional)',join:'Join ചെയ്യൂ',prayerTitle:'നമസ്കാര / നോമ്പ് സമയം',city:'നഗരം',loading:'Loading…',prayerNote:'പ്രാദേശിക പള്ളി സമയം ഉറപ്പാക്കുക.',todayTitle:'ഇന്നത്തെ check-in',streak:'Streak',myPoints:'എന്റെ points',today:'ഇന്ന്',done:'കഴിഞ്ഞു',excused:'Excused day, penalty ഇല്ല',makeup:'ഖളാ നോമ്പ് ബാക്കി',privacyWomen:'ഈ വിവരം ഈ device-ൽ മാത്രം, public അല്ല.',quranPages:'ഖുർആൻ pages',dhikrCount:'ദിക്റ് count',saveCheckin:'Check-in save ചെയ്യൂ',leaderTitle:'Leaderboard',allRamadan:'മുഴുവൻ റമദാൻ',week:'ഈ ആഴ്ച',teamTitle:'Teams',teamSub:'Team code ഉണ്ടാക്കി സുഹൃത്തുക്കളെ ക്ഷണിക്കൂ.',teamName:'Team പേര്',createTeam:'Team ഉണ്ടാക്കൂ',shareTitle:'Progress card share ചെയ്യൂ',download:'Card download',wa:'WhatsApp',privacy:'Phone number public ആയി കാണിക്കില്ല. Leaderboard-ൽ display name മാത്രം.',navHome:'Home',navCheckin:'Check-in',navLeader:'Leaderboard',navTeams:'Teams',install:'App install ചെയ്യൂ',installText:'Home screen-ൽ ചേർത്താൽ app പോലെ തുറക്കാം.',later:'പിന്നീട്',iosTitle:'iPhone-ൽ install ചെയ്യാൻ',iosText:'Safari-യിൽ Share button അമർത്തി Add to Home Screen തിരഞ്ഞെടുക്കൂ.',motiv:'🌙 ഇന്നത്തെ പ്രചോദനം',khatam:'📖 Community Quran Khatam',joinFirst:'ആദ്യം join ചെയ്യൂ',enterName:'പേര് എഴുതൂ',welcome:'സ്വാഗതം! നിങ്ങളുടെ ID: ',firstJoin:'ആദ്യം join ചെയ്യൂ',rank:'നിങ്ങളുടെ rank #',sectionMen:'🕌 പുരുഷന്മാരുടെ section',sectionWomen:'🌸 സ്ത്രീകളുടെ section',sectionKids:'⭐ കുട്ടികളുടെ section'},
 en:{brandSub:'Ramadan Tracker',share:'Share',men:'Men',women:'Women',kids:'Kids',overall:'Overall',title:'Our Ramadan Journey Together',lede:'Check in daily, earn points, keep your streak. Built for 500+ participants together.',demo:'Demo mode: data stays on this device',days:'days',hours:'hours',mins:'mins',secs:'secs',participants:'participants',todayCheckins:'today check-ins',totalPoints:'total points',joinTitle:'Join',joinSub:'Just your name. No password.',name:'Name',category:'Section',parent:'Parent name (optional)',phone:'WhatsApp (optional, never public)',teamCode:'Team code (optional)',join:'Join now',prayerTitle:'Prayer / fasting times',city:'City',loading:'Loading…',prayerNote:'Confirm with your local masjid.',todayTitle:'Today check-in',streak:'Streak',myPoints:'My points',today:'today',done:'done',excused:'Excused day, no penalty',makeup:'Makeup fasts remaining',privacyWomen:'Kept only on this device, never public.',quranPages:'Quran pages',dhikrCount:'Dhikr count',saveCheckin:'Save check-in',leaderTitle:'Leaderboard',allRamadan:'All Ramadan',week:'This week',teamTitle:'Teams',teamSub:'Create a team code and invite friends.',teamName:'Team name',createTeam:'Create team',shareTitle:'Share your progress card',download:'Download card',wa:'WhatsApp',privacy:'Phone numbers are never public. Only display names appear on the leaderboard.',navHome:'Home',navCheckin:'Check-in',navLeader:'Leaderboard',navTeams:'Teams',install:'Install app',installText:'Add to home screen to open like an app.',later:'Later',iosTitle:'Install on iPhone',iosText:'In Safari tap Share, then Add to Home Screen.',motiv:'🌙 Daily motivation',khatam:'📖 Community Quran Khatam',joinFirst:'Join first',enterName:'Enter your name',welcome:'Welcome! Your ID: ',firstJoin:'Be the first to join',rank:'Your rank #',sectionMen:'🕌 Men section',sectionWomen:'🌸 Women section',sectionKids:'⭐ Kids section'}};
@@ -19,7 +19,7 @@ const MOTIVATION=[
 ['“ദുആ ആരാധനയുടെ സത്തയാണ്.” (തിർമിദി)','“Dua is the essence of worship.” (Tirmidhi)']];
 let me=null; try{me=JSON.parse(localStorage.getItem('uturn-me')||'null');}catch(e){me=null;localStorage.removeItem('uturn-me');} if(me&&!['men','women','kids'].includes(me.category))me=null;
 let demo=false,scope='all',sectionFilter='overall';
-let section=me?.category||localStorage.getItem('uturn-section')||'men'; if(!['men','women','kids'].includes(section))section='men';
+let section=me?.category||'men';try{section=me?.category||localStorage.getItem('uturn-section')||'men';}catch(e){} if(!['men','women','kids'].includes(section))section='men';
 const today=()=>new Date().toISOString().slice(0,10);
 const t=k=>I18N[lang][k]||k;
 function confetti(n){const colors=['#ffd166','#ff8fab','#8ecae6','#95d5b2','#c77dff','#e8c97a'];
@@ -56,7 +56,7 @@ function setSection(sec){if(!['men','women','kids'].includes(sec))sec='men';sect
  renderChecklist();loadLeaderboard();}
 $$('.section-btn').forEach(b=>b.onclick=()=>setSection(b.dataset.go));
 $('#joinCategory').onchange=e=>{if(!me)setSection(e.target.value);else $('#parentWrap').classList.toggle('hidden',e.target.value!=='kids');};
-async function api(path,opts){const r=await fetch(path,{headers:{'content-type':'application/json'},...opts});
+async function api(path,opts){const c=new AbortController();const tm=setTimeout(()=>c.abort(),7000);let r;try{r=await fetch(path,{headers:{'content-type':'application/json'},signal:c.signal,...opts});}finally{clearTimeout(tm);}
  if(!r.ok)throw new Error(await r.text());return r.json();}
 function demoData(){return JSON.parse(localStorage.getItem('uturn-demo')||'{"participants":[],"checkins":[],"teams":[]}');}
 function saveDemo(d){localStorage.setItem('uturn-demo',JSON.stringify(d));}
@@ -169,7 +169,7 @@ $('#createTeamBtn').onclick=async()=>{const name=$('#teamName').value.trim();if(
   const d=demoData();d.teams.push(team);saveDemo(d);}
  $('#teamMsg').textContent='Team code: '+team.code;confetti(30);loadTeams();};
 async function loadPrayers(){const[city,country]=$('#citySelect').value.split(',');
- try{const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=3`);
+ try{const c=new AbortController();const tmo=setTimeout(()=>c.abort(),7000);let r;try{r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=3`,{signal:c.signal});}finally{clearTimeout(tmo);}
   const j=await r.json(),tm=j.data.timings,now=new Date(),mins=now.getHours()*60+now.getMinutes();let nextSet=false;
   $('#prayerTimes').innerHTML=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map(k=>{
    const clean=String(tm[k]).slice(0,5),[h,m]=clean.split(':').map(Number);
@@ -211,7 +211,7 @@ if(isIOS&&!standalone&&!localStorage.getItem('uturn-install-dismissed'))
 $('#installLater').onclick=()=>{localStorage.setItem('uturn-install-dismissed','1');banner.classList.add('hidden');};
 $('#installNow').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;}
  else if(isIOS)alert(t('iosTitle')+'\n'+t('iosText'));banner.classList.add('hidden');};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=3').then(r=>r.update()).catch(()=>{}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=4').then(r=>r.update()).catch(()=>{}).catch(()=>{});
 const td=$('#todayDate'); if(td)td.textContent=today();
 if(me&&$('#joinCategory'))$('#joinCategory').value=me.category;
-[()=>applyLang(),()=>setSection(section),()=>detect().then(loadLeaderboard),()=>loadPrayers(),()=>drawCard()].forEach(fn=>{try{const r=fn();if(r&&r.catch)r.catch(()=>{});}catch(e){console.warn('Uturn init',e);}});
+[()=>{window.__uturnBooted=true;const b=document.getElementById('bootMsg');if(b)b.remove();},()=>applyLang(),()=>setSection(section),()=>detect().then(loadLeaderboard),()=>loadPrayers(),()=>drawCard()].forEach(fn=>{try{const r=fn();if(r&&r.catch)r.catch(()=>{});}catch(e){console.warn('Uturn init',e);}});
