@@ -10,7 +10,7 @@ Malayalam/English, mobile-first, PWA installable, built for 500+ participants.
 - Sections: **Men** (premium standard, taraweeh/jama‘ah), **Women** (excused days no penalty,
   qada makeup counter, dua/adhkar, charity, family iftar, private by design),
   **Kids** (colourful, stars/badges, simple tasks, parent name optional)
-- Daily check-in: 5 prayers, fasting, Quran pages, dhikr, taraweeh, charity — points, streaks, badges
+- Daily check-in: 5 prayers, fasting, Quran pages, dhikr, taraweeh, charity, points, streaks, badges
 - Leaderboards: overall + per-section, weekly / all-Ramadan, top 100 + my rank
 - Teams with join codes, share progress card (canvas) to WhatsApp/Instagram
 - Prayer/fasting times via Aladhan API with city selector
@@ -30,7 +30,7 @@ Malayalam/English, mobile-first, PWA installable, built for 500+ participants.
 - Rate limiting (30 req/min/IP, in-memory per isolate) + input validation on all writes.
   For stronger protection enable Cloudflare WAF rate-limiting rules on `/api/*`.
 
-## Deploy — free on pages.dev (approved start)
+## Deploy, free on pages.dev (approved start)
 Target: **uturnramadan.pages.dev** (or nearest available name, e.g. `uturn-ramadan.pages.dev`).
 
 1. Create GitHub repo under **ajmalfouzanalhikami** (e.g. `uturn-ramadan`) and push this folder.
@@ -44,7 +44,7 @@ Target: **uturnramadan.pages.dev** (or nearest available name, e.g. `uturn-ramad
    variable name **`DB`** → database `uturn-ramadan`. Redeploy.
 5. Pages project → Settings → Environment variables:
    **`ADMIN_TOKEN`** = a long random secret (for `/api/admin` stats + CSV export).
-6. Verify: open https://uturnramadan.pages.dev — join, check in, leaderboard updates,
+6. Verify: open https://uturnramadan.pages.dev, join, check in, leaderboard updates,
    install prompt appears; `/api/stats` returns JSON.
 7. Later (optional): buy a custom domain (e.g. uturnramadan.com) and add it in
    Pages → Custom domains; pages.dev URL keeps working.
