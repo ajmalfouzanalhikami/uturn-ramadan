@@ -2,65 +2,80 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Uturn Ramadan Tracker | റമദാൻ ട്രാക്കർ</title>
-<meta name="description" content="Uturn Ramadan Tracker: daily prayers, Quran, dhikr, taraweeh, charity check-in with points, streaks and leaderboard.">
+<meta name="description" content="Uturn Ramadan Tracker: daily prayers, Quran, dhikr, taraweeh, charity check-in with points, streaks and leaderboard for men, women and kids.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a3d2c">
+<meta name="theme-color" content="#061a14">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<div class="pattern" aria-hidden="true"></div>
+<body data-section="men">
+<div class="sky" aria-hidden="true"><div class="stars"></div><div class="stars stars2"></div><div class="crescent"></div><div class="glow glow-a"></div><div class="glow glow-b"></div></div>
+
 <header class="topbar">
-  <div class="brand"><span class="moon" aria-hidden="true">☾</span><div><strong>UTURN</strong><small data-i18n="brandSub">റമദാൻ ട്രാക്കർ</small></div></div>
+  <a class="brand" href="#top"><span class="brand-moon" aria-hidden="true">☾</span><span><strong>UTURN</strong><small data-i18n="brandSub">റമദാൻ ട്രാക്കർ</small></span></a>
   <div class="top-actions">
     <button id="langToggle" class="pill" type="button">English</button>
     <button id="shareBtn" class="pill gold" type="button" data-i18n="share">Share</button>
   </div>
 </header>
 
-<nav class="section-nav" aria-label="Sections">
-  <button class="section-btn" data-go="men" type="button">🕌 പുരുഷന്മാർ<small>Men</small></button>
-  <button class="section-btn" data-go="women" type="button">🌸 സ്ത്രീകൾ<small>Women</small></button>
-  <button class="section-btn" data-go="kids" type="button">⭐ കുട്ടികൾ<small>Kids</small></button>
-</nav>
-<main>
-  <div class="kids-banner" aria-hidden="true">⭐ 🌙 🎈 🕌 🎉 ⭐</div>
-  <section class="hero card">
-    <p class="kicker" data-i18n="kicker">بسم الله الرحمن الرحيم</p>
+<main id="top">
+  <nav class="section-switch" aria-label="Sections">
+    <button class="section-btn" data-go="men" type="button"><span class="sb-icon">🕌</span><span data-i18n="men">പുരുഷന്മാർ</span><small>Men</small></button>
+    <button class="section-btn" data-go="women" type="button"><span class="sb-icon">🌸</span><span data-i18n="women">സ്ത്രീകൾ</span><small>Women</small></button>
+    <button class="section-btn" data-go="kids" type="button"><span class="sb-icon">⭐</span><span data-i18n="kids">കുട്ടികൾ</span><small>Kids</small></button>
+  </nav>
+
+  <section class="hero glass" id="home">
+    <p class="kicker">بسم الله الرحمن الرحيم</p>
     <h1 data-i18n="title">റമദാൻ യാത്ര ഒന്നിച്ച്</h1>
-    <p class="lede" data-i18n="lede">ഓരോ ദിവസവും check-in ചെയ്യൂ, points നേടൂ, streak നിലനിർത്തൂ. 500+ പേർക്ക് ഒന്നിച്ച് പങ്കെടുക്കാം.</p>
+    <p class="lede" data-i18n="lede">ഓരോ ദിവസവും check-in ചെയ്യൂ, points നേടൂ, streak നിലനിർത്തൂ.</p>
     <div id="demoBadge" class="demo hidden" data-i18n="demo">Demo mode: data ഈ device-ൽ മാത്രം</div>
-    <div class="countdown">
+    <div class="countdown" aria-label="Countdown">
       <div><strong id="cdDays">–</strong><span data-i18n="days">ദിവസം</span></div>
       <div><strong id="cdHours">–</strong><span data-i18n="hours">മണിക്കൂർ</span></div>
       <div><strong id="cdMins">–</strong><span data-i18n="mins">മിനിറ്റ്</span></div>
       <div><strong id="cdSecs">–</strong><span data-i18n="secs">സെക്കൻഡ്</span></div>
     </div>
-    <p class="note" id="ramadanNote"></p>
+    <p class="note light" id="ramadanNote"></p>
     <div class="stats">
       <div><strong id="statParticipants">0</strong><span data-i18n="participants">പങ്കെടുക്കുന്നവർ</span></div>
       <div><strong id="statToday">0</strong><span data-i18n="todayCheckins">ഇന്നത്തെ check-ins</span></div>
       <div><strong id="statPoints">0</strong><span data-i18n="totalPoints">ആകെ points</span></div>
     </div>
+    <svg class="mosque" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130 L0 105 L90 105 L90 70 L105 70 L105 40 L112 18 L119 40 L119 70 L134 70 L134 105 L330 105 L330 88 Q330 55 390 48 Q430 20 470 48 Q530 55 530 88 L530 105 L670 105 L670 88 Q670 55 730 48 Q770 20 810 48 Q870 55 870 88 L870 105 L1066 105 L1066 70 L1081 70 L1081 40 L1088 18 L1095 40 L1095 70 L1110 70 L1110 105 L1200 105 L1200 130 Z"/></svg>
+  </section>
+
+  <section class="glass motivator">
+    <h2 id="motivTitle">🌙</h2>
+    <p class="verse" id="motivVerse"></p>
+    <p id="motivMsg" class="motiv-msg"></p>
+    <div class="khatam">
+      <div class="row between"><strong id="khatamTitle">📖</strong><span id="khatamNote" class="note light"></span></div>
+      <div class="bar"><div id="khatamBar"></div></div>
+    </div>
   </section>
 
   <section class="grid">
-    <div class="card" id="joinCard">
+    <div class="glass card" id="joinCard">
       <h2 data-i18n="joinTitle">പങ്കെടുക്കൂ</h2>
-      <p data-i18n="joinSub">പേര് മതി. Password വേണ്ട.</p>
+      <p class="note light" data-i18n="joinSub">പേര് മതി. Password വേണ്ട.</p>
       <label><span data-i18n="name">പേര്</span><input id="joinName" autocomplete="name" maxlength="40" placeholder="Your name"></label>
+      <label><span data-i18n="category">വിഭാഗം</span>
+        <select id="joinCategory"><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option></select></label>
+      <label id="parentWrap" class="hidden"><span data-i18n="parent">രക്ഷിതാവിന്റെ പേര് (optional)</span><input id="joinParent" maxlength="40"></label>
       <label><span data-i18n="phone">WhatsApp (optional, public അല്ല)</span><input id="joinPhone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+91..."></label>
       <label><span data-i18n="teamCode">Team code (optional)</span><input id="joinTeam" maxlength="12" placeholder="UTURN1"></label>
-      <button id="joinBtn" class="btn gold" type="button" data-i18n="join">Join ചെയ്യൂ</button>
-      <p class="note" id="joinMsg"></p>
+      <button id="joinBtn" class="btn gold big" type="button" data-i18n="join">Join ചെയ്യൂ</button>
+      <p class="note light" id="joinMsg" role="status"></p>
       <div id="meBox" class="me hidden"></div>
     </div>
 
-    <div class="card">
+    <div class="glass card">
       <h2 data-i18n="prayerTitle">നമസ്കാര / നോമ്പ് സമയം</h2>
       <label><span data-i18n="city">നഗരം</span>
         <select id="citySelect">
@@ -73,43 +88,73 @@
           <option value="Dubai,UAE">Dubai</option>
           <option value="Doha,Qatar">Doha</option>
         </select></label>
-      <div id="prayerTimes" class="prayers"><p class="note" data-i18n="loading">Loading…</p></div>
-      <p class="note" data-i18n="prayerNote">Aladhan API; പ്രാദേശിക പള്ളി സമയം ഉറപ്പാക്കുക.</p>
+      <div id="prayerTimes" class="prayers"><p class="note light" data-i18n="loading">Loading…</p></div>
+      <p class="note light" data-i18n="prayerNote">പ്രാദേശിക പള്ളി സമയം ഉറപ്പാക്കുക.</p>
     </div>
   </section>
 
-  <section class="card" id="checkinCard">
-    <div class="row"><h2 data-i18n="todayTitle">ഇന്നത്തെ check-in</h2><span id="todayDate" class="pill"></span></div>
-    <div class="progress"><div id="dayProgress"></div></div>
-    <div id="checklist" class="checklist"></div>
-    <div class="row wrap">
-      <label class="inline"><span data-i18n="quranPages">ഖുർആൻ pages</span><input id="quranPages" type="number" min="0" max="604" value="0"></label>
-      <label class="inline"><span data-i18n="dhikrCount">ദിക്റ് count</span><input id="dhikrCount" type="number" min="0" max="10000" value="0"></label>
+  <section class="glass card" id="checkinCard">
+    <div class="checkin-head">
+      <div>
+        <h2 data-i18n="todayTitle">ഇന്നത്തെ check-in</h2>
+        <p class="note light"><span id="todayDate"></span> · <span id="sectionLabel"></span></p>
+        <div class="chips">
+          <span class="chip">🔥 <span data-i18n="streak">Streak</span> <strong id="streakVal">0</strong></span>
+          <span class="chip">⭐ <span data-i18n="myPoints">എന്റെ points</span> <strong id="myPointsVal">0</strong></span>
+          <span class="chip gold-chip">+<strong id="todayPoints">0</strong> <span data-i18n="today">ഇന്ന്</span></span>
+        </div>
+      </div>
+      <div class="ring-wrap" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+        <div class="ring-label"><strong id="ringPct">0%</strong><small data-i18n="done">കഴിഞ്ഞു</small></div>
+      </div>
     </div>
-    <button id="checkinBtn" class="btn gold" type="button" data-i18n="saveCheckin">Check-in save ചെയ്യൂ</button>
-    <p class="note" id="checkinMsg"></p>
+    <div id="womenBox" class="women-box hidden">
+      <button id="excusedBtn" class="excused" type="button" aria-pressed="false"><span>🌸</span><span data-i18n="excused">Excused day, penalty ഇല്ല</span><span class="box" id="excusedBox"></span></button>
+      <p class="note light"><span data-i18n="makeup">ഖളാ നോമ്പ് ബാക്കി</span>: <strong id="makeupVal">0</strong> · <span data-i18n="privacyWomen">ഈ വിവരം ഈ device-ൽ മാത്രം, public അല്ല.</span></p>
+    </div>
+    <div id="checklist" class="checklist"></div>
+    <div class="steppers">
+      <div class="stepper"><span data-i18n="quranPages">ഖുർആൻ pages</span>
+        <div><button type="button" data-step="quranPages,-1" aria-label="minus">−</button><input id="quranPages" type="number" min="0" max="604" value="0"><button type="button" data-step="quranPages,1" aria-label="plus">+</button></div></div>
+      <div class="stepper"><span data-i18n="dhikrCount">ദിക്റ് count</span>
+        <div><button type="button" data-step="dhikrCount,-33" aria-label="minus">−</button><input id="dhikrCount" type="number" min="0" max="10000" value="0"><button type="button" data-step="dhikrCount,33" aria-label="plus">+</button></div></div>
+    </div>
+    <button id="checkinBtn" class="btn gold big" type="button" data-i18n="saveCheckin">Check-in save ചെയ്യൂ</button>
+    <p class="note light" id="checkinMsg" role="status"></p>
     <div id="badges" class="badges"></div>
   </section>
 
   <section class="grid">
-    <div class="card">
-      <div class="row"><h2 data-i18n="leaderTitle">Leaderboard</h2>
-        <div class="tabs"><button class="tab active" data-scope="all" type="button" data-i18n="allRamadan">മുഴുവൻ റമദാൻ</button><button class="tab" data-scope="week" type="button" data-i18n="week">ഈ ആഴ്ച</button></div>
+    <div class="glass card" id="leaderCard">
+      <div class="row between wrap-row"><h2 data-i18n="leaderTitle">Leaderboard</h2>
+        <div class="tabs">
+          <button class="tab active" data-scope="all" type="button" data-i18n="allRamadan">മുഴുവൻ റമദാൻ</button>
+          <button class="tab" data-scope="week" type="button" data-i18n="week">ഈ ആഴ്ച</button>
+        </div>
       </div>
+      <div class="tabs" id="sectionTabs">
+        <button class="tab" data-section="overall" type="button" data-i18n="overall">എല്ലാവരും</button>
+        <button class="tab" data-section="men" type="button" data-i18n="men">പുരുഷന്മാർ</button>
+        <button class="tab" data-section="women" type="button" data-i18n="women">സ്ത്രീകൾ</button>
+        <button class="tab" data-section="kids" type="button" data-i18n="kids">കുട്ടികൾ</button>
+      </div>
+      <div id="podium" class="podium"></div>
       <ol id="leaderboard" class="leaderboard"></ol>
-      <p class="note" id="myRank"></p>
+      <p class="note light" id="myRank"></p>
     </div>
-    <div class="card">
+
+    <div class="glass card" id="teamCard">
       <h2 data-i18n="teamTitle">Teams</h2>
-      <p data-i18n="teamSub">Team code ഉണ്ടാക്കി സുഹൃത്തുക്കളെ ക്ഷണിക്കൂ.</p>
+      <p class="note light" data-i18n="teamSub">Team code ഉണ്ടാക്കി സുഹൃത്തുക്കളെ ക്ഷണിക്കൂ.</p>
       <label><span data-i18n="teamName">Team പേര്</span><input id="teamName" maxlength="40" placeholder="Family / Friends"></label>
-      <button id="createTeamBtn" class="btn" type="button" data-i18n="createTeam">Team ഉണ്ടാക്കൂ</button>
-      <p class="note" id="teamMsg"></p>
+      <button id="createTeamBtn" class="btn big" type="button" data-i18n="createTeam">Team ഉണ്ടാക്കൂ</button>
+      <p class="note light" id="teamMsg" role="status"></p>
       <ol id="teams" class="leaderboard"></ol>
     </div>
   </section>
 
-  <section class="card center">
+  <section class="glass card center" id="shareCard">
     <h2 data-i18n="shareTitle">Progress card share ചെയ്യൂ</h2>
     <canvas id="shareCanvas" width="1080" height="1080" class="share-canvas"></canvas>
     <div class="row center-row">
@@ -118,7 +163,25 @@
     </div>
   </section>
 </main>
-<footer><p><a class="admin-link" href="admin.html">Admin dashboard</a></p><p>@uturn_gram · Uturn Ramadan Tracker</p><p>Related sites: <a href="https://manaara.pages.dev/">Manara</a> · <a href="https://sidra-women.pages.dev/">Sidra</a> for women · <a href="https://rumman-kids.pages.dev/">Rumman</a> for kids</p><p class="note" data-i18n="privacy">Phone number public ആയി കാണിക്കില്ല. Leaderboard-ൽ display name മാത്രം.</p></footer>
+
+<footer>
+  <p class="related">Related sites: <a href="https://manaara.pages.dev/">Manara</a> · <a href="https://sidra-women.pages.dev/">Sidra</a> · <a href="https://rumman-kids.pages.dev/">Rumman</a> · <a href="https://rushd-institute.pages.dev/">Rushd</a></p>
+  <p>@uturn_gram · Uturn Ramadan Tracker · <a href="admin/">Admin</a></p>
+  <p class="note light" data-i18n="privacy">Phone number public ആയി കാണിക്കില്ല. Leaderboard-ൽ display name മാത്രം.</p>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main">
+  <a href="#home"><span>🌙</span><small data-i18n="navHome">Home</small></a>
+  <a href="#checkinCard"><span>✓</span><small data-i18n="navCheckin">Check-in</small></a>
+  <a href="#leaderCard"><span>🏆</span><small data-i18n="navLeader">Leaderboard</small></a>
+  <a href="#teamCard"><span>👥</span><small data-i18n="navTeams">Teams</small></a>
+</nav>
+
+<div id="installBanner" class="install hidden">
+  <strong id="installTitle"></strong><p id="installText" class="note light"></p>
+  <div class="row center-row"><button id="installNow" class="btn gold" type="button"></button><button id="installLater" class="btn" type="button"></button></div>
+</div>
+
 <script src="assets/app.js" defer></script>
 </body>
 </html>
