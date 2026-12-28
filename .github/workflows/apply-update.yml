@@ -1,0 +1,19 @@
+name: apply-update
+on:
+  push:
+    paths: ['site*.zip']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for z in site*.zip; do unzip -o "$z"; rm "$z"; done
+          rm -rf .github
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Cloudflare cross-link updates" || exit 0
+          git push
