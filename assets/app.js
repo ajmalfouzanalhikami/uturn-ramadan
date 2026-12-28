@@ -24,7 +24,7 @@ setInterval(tick,1000);tick();
 const p=document.createElement('label');p.id='parentWrap';p.className='hidden';p.innerHTML=`<span data-i18n="parent"></span><input id="joinParent" maxlength="40">`;$('#joinCard').insertBefore(p,$('#joinBtn'));
 const sync=()=>{const s=$('#joinCategory');s.options[0].textContent=I18N[lang].men;s.options[1].textContent=I18N[lang].women;s.options[2].textContent=I18N[lang].kids;p.classList.toggle('hidden',s.value!=='kids')};$('#joinCategory').onchange=sync;setInterval(sync,800);sync();})();
 // section filter tabs
-(function(){const div=document.createElement('div');div.className='tabs';div.style.margin='.6rem 0';['overall','men','women','kids'].forEach(v=>{const b=document.createElement('button');b.type='button';b.className='tab'+(v==='overall'?' active':'');b.dataset.section=v;b.onclick=()=>{sectionFilter=v;$$('.tab[data-section]').forEach(x=>x.classList.toggle('active',x===b));loadLeaderboard()};div.appendChild(b)});const lb=$('#leaderboard');lb.parentNode.insertBefore(div,lb);const sync=()=>$$('.tab[data-section]').forEach(b=>b.textContent=I18N[lang][b.dataset.section]);setInterval(sync,800);sync();})();
+(function(){const div=document.createElement('div');div.className='tabs';div.style.margin='.6rem 0';['overall','men','women','kids'].forEach(v=>{const b=document.createElement('button');b.type='button';b.className='tab'+(v==='overall'?' active':'');b.dataset.section=v;b.onclick=()=>{sectionFilter=v;$$('[data-section]').forEach(x=>x.classList.toggle('active',x===b));loadLeaderboard()};div.appendChild(b)});const lb=$('#leaderboard');lb.parentNode.insertBefore(div,lb);const sync=()=>$$('[data-section]').forEach(b=>b.textContent=I18N[lang][b.dataset.section]);setInterval(sync,800);sync();})();
 async function api(path,opts){const r=await fetch(path,{headers:{'content-type':'application/json'},...opts});if(!r.ok)throw new Error(await r.text());return r.json();}
 function demoData(){return JSON.parse(localStorage.getItem('uturn-demo')||'{"participants":[],"checkins":[],"teams":[]}');}
 function saveDemo(d){localStorage.setItem('uturn-demo',JSON.stringify(d));}
@@ -105,4 +105,26 @@ $('#todayDate').textContent=today();renderMe();applyLang();detect().then(loadLea
  setInterval(render,1000);render();
  // women extra tasks + kids fun labels injected via TASKS already; add family iftar/adhkar for women
  if(!TASKS.women.find(t=>t[0]==='iftar'))TASKS.women.push(['iftar','കുടുംബ ഇഫ്താർ / Family iftar',10],['adhkar','അദ്കാർ / Adhkar',10]);
+})();
+
+// Premium section switcher + kids confetti
+(function(){
+ function setSection(sec){
+  document.body.dataset.section=sec;
+  localStorage.setItem('uturn-section',sec);
+  $$('.section-btn').forEach(b=>b.classList.toggle('active',b.dataset.go===sec));
+  const sel=$('#joinCategory'); if(sel && !me){sel.value=sec;}
+  sectionFilter=sec;
+  $$('[data-section]').forEach(x=>x.classList.toggle('active',x.dataset.section===sec));
+  renderChecklist(); loadLeaderboard();
+ }
+ $$('.section-btn').forEach(b=>b.onclick=()=>setSection(b.dataset.go));
+ const start=me?.category||localStorage.getItem('uturn-section')||'men';
+ setTimeout(()=>setSection(start),300);
+ document.addEventListener('click',e=>{
+  if(document.body.dataset.section==='kids' && e.target.closest('.check.done')){
+   const colors=['#ffd166','#ff8fab','#8ecae6','#95d5b2','#c77dff'];
+   for(let i=0;i<36;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%5];c.style.animationDelay=(Math.random()*.35)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2200);}
+  }
+ });
 })();

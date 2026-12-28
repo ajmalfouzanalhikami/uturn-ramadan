@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uturn Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Manjari,system-ui,sans-serif;background:linear-gradient(150deg,#061a14,#0a3d2c);color:#17352a;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;color:#fff;flex-wrap:wrap;gap:1rem}
+header strong{letter-spacing:.15em}header small{color:#e8c97a;display:block}
+main{max-width:1180px;margin:auto;padding:0 1rem 3rem}
+.card{background:#fffdf7;border:1px solid rgba(201,162,75,.45);border-radius:22px;padding:1.2rem;margin:1rem 0;box-shadow:0 18px 45px rgba(0,0,0,.3)}
+.grid{display:grid;gap:1rem}@media(min-width:820px){.grid{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}}
+.stat{text-align:center}.stat strong{display:block;font-size:2.2rem;color:#0a3d2c}.stat span{color:#5f7268}
+.men{border-top:8px solid #0e7a63}.women{border-top:8px solid #d97ba6}.kids{border-top:8px solid #ffd166;background:linear-gradient(140deg,#fff7d6,#ffe3f1,#dff3ff)}
+input,select{min-height:48px;padding:.7rem .9rem;border:1.5px solid #d8d2bd;border-radius:14px;font:inherit;width:100%}
+button{min-height:46px;border-radius:999px;border:1.5px solid #0e7a63;background:#fff;color:#0a3d2c;padding:.6rem 1rem;font:inherit;font-weight:700;cursor:pointer}
+.gold{background:linear-gradient(135deg,#c9a24b,#e8c97a);border-color:#c9a24b}.danger{border-color:#c0392b;color:#c0392b}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}.tabs button.active{background:#0a3d2c;color:#e8c97a}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:.65rem .5rem;border-bottom:1px solid #eee5cb;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}.note{color:#5f7268}.hidden{display:none}.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+a{color:#e8c97a;font-weight:700}
+</style></head><body>
+<header><div><strong>UTURN ADMIN</strong><small>Ramadan Tracker dashboard</small></div>
+<div class="row"><a href="./">← Tracker</a><button id="logout" class="hidden" type="button">Logout</button></div></header>
+<main>
+<section class="card" id="loginCard">
+<h1>Admin login</h1>
+<p class="note">Cloudflare-ൽ set ചെയ്ത ADMIN_TOKEN ഇവിടെ ഇടൂ. Token ഈ browser session-ൽ മാത്രം സൂക്ഷിക്കും.</p>
+<div class="row"><input id="token" type="password" placeholder="ADMIN_TOKEN" style="flex:1;min-width:220px">
+<button id="login" class="gold" type="button">Dashboard തുറക്കൂ</button></div>
+<p class="note" id="loginMsg"></p>
+</section>
+
+<div id="dash" class="hidden">
+<section class="grid">
+<div class="card stat"><strong id="tParticipants">0</strong><span>Participants</span></div>
+<div class="card stat"><strong id="tCheckins">0</strong><span>Check-ins</span></div>
+<div class="card stat"><strong id="tPoints">0</strong><span>Total points</span></div>
+<div class="card stat"><strong id="tTeams">0</strong><span>Teams</span></div>
+</section>
+<section class="grid grid3">
+<div class="card stat men"><strong id="sMen">0</strong><span>🕌 Men</span><p class="note" id="sMenPts"></p></div>
+<div class="card stat women"><strong id="sWomen">0</strong><span>🌸 Women</span><p class="note" id="sWomenPts"></p></div>
+<div class="card stat kids"><strong id="sKids">0</strong><span>⭐ Kids</span><p class="note" id="sKidsPts"></p></div>
+</section>
+
+<section class="card">
+<div class="row" style="justify-content:space-between"><h2>Participants</h2>
+<div class="row"><button id="refresh" type="button">Refresh</button><button id="csv" class="gold" type="button">CSV download</button></div></div>
+<div class="tabs" id="filters">
+<button data-f="all" class="active" type="button">All</button>
+<button data-f="men" type="button">🕌 Men</button>
+<button data-f="women" type="button">🌸 Women</button>
+<button data-f="kids" type="button">⭐ Kids</button>
+</div>
+<p><input id="search" placeholder="Search name, phone, ID, team…"></p>
+<div class="wrap"><table><thead><tr><th>Name</th><th>Section</th><th>Phone</th><th>Team</th><th>Points</th><th>Check-ins</th><th>Last</th><th>Actions</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="note" id="msg"></p>
+</section>
+
+<section class="card"><h2>Recent check-ins</h2><div class="wrap"><table>
+<thead><tr><th>Date</th><th>Name</th><th>Section</th><th>Points</th><th>Quran pages</th><th>Dhikr</th></tr></thead>
+<tbody id="recent"></tbody></table></div></section>
+
+<section class="card"><h2>Teams</h2><div class="wrap"><table>
+<thead><tr><th>Team</th><th>Code</th><th>Members</th><th>Points</th><th>Action</th></tr></thead>
+<tbody id="teams"></tbody></table></div></section>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data=null,filter='all';
+const token=()=>sessionStorage.getItem('uturn-admin-token')||'';
+async function api(opts){const r=await fetch('/api/admin',{...opts,headers:{'content-type':'application/json','x-admin-token':token()}});
+ if(!r.ok)throw new Error(r.status===401?'Token തെറ്റാണ്':'Error '+r.status);return r.json();}
+async function load(){data=await api();render();}
+function render(){
+ $('#loginCard').classList.add('hidden');$('#dash').classList.remove('hidden');$('#logout').classList.remove('hidden');
+ $('#tParticipants').textContent=data.totals.participants;$('#tCheckins').textContent=data.totals.checkins;
+ $('#tPoints').textContent=data.totals.points;$('#tTeams').textContent=data.totals.teams;
+ for(const [k,id] of [['men','Men'],['women','Women'],['kids','Kids']]){
+  const s=data.bySection[k]||{participants:0,points:0,checkins:0};
+  $('#s'+id).textContent=s.participants;$('#s'+id+'Pts').textContent=s.points+' points · '+s.checkins+' check-ins';}
+ const q=$('#search').value.toLowerCase();
+ const rows=data.participants.filter(p=>(filter==='all'||p.category===filter)&&
+  JSON.stringify(p).toLowerCase().includes(q));
+ $('#rows').innerHTML=rows.length?rows.map(p=>`<tr>
+  <td><strong>${esc(p.name)}</strong><br><small>${esc(p.id)}${p.parent_name?' · '+esc(p.parent_name):''}</small></td>
+  <td><select data-cat="${esc(p.id)}">${['men','women','kids'].map(c=>`<option ${c===p.category?'selected':''}>${c}</option>`).join('')}</select></td>
+  <td>${esc(p.phone||'—')}</td><td>${esc(p.team_code||'—')}</td><td><strong>${p.points}</strong></td>
+  <td>${p.checkins}</td><td>${esc(p.last_checkin||'—')}</td>
+  <td><div class="row"><button data-reset="${esc(p.id)}" type="button">Reset points</button>
+  <button class="danger" data-del="${esc(p.id)}" type="button">Delete</button></div></td></tr>`).join('')
+  :'<tr><td colspan="8">ആരുമില്ല</td></tr>';
+ $('#recent').innerHTML=data.recent.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${r.points}</td><td>${r.quran_pages}</td><td>${r.dhikr_count}</td></tr>`).join('')||'<tr><td colspan="6">ഇതുവരെ check-in ഇല്ല</td></tr>';
+ $('#teams').innerHTML=data.teams.map(t=>`<tr><td><strong>${esc(t.name)}</strong></td><td>${esc(t.code)}</td><td>${t.members}</td><td>${t.points}</td>
+  <td><button class="danger" data-team="${esc(t.code)}" type="button">Delete team</button></td></tr>`).join('')||'<tr><td colspan="5">Teams ഇല്ല</td></tr>';
+ bind();}
+async function act(body,confirmMsg){if(confirmMsg&&!confirm(confirmMsg))return;
+ try{await api({method:'POST',body:JSON.stringify(body)});$('#msg').textContent='Done ✓';await load();}
+ catch(e){$('#msg').textContent=e.message;}}
+function bind(){
+ $$('[data-del]').forEach(b=>b.onclick=()=>act({action:'delete_participant',id:b.dataset.del},'Participant-നെ delete ചെയ്യണോ? Check-ins-ഉം പോകും.'));
+ $$('[data-reset]').forEach(b=>b.onclick=()=>act({action:'reset_points',id:b.dataset.reset},'Points reset ചെയ്യണോ?'));
+ $$('[data-cat]').forEach(s=>s.onchange=()=>act({action:'set_category',id:s.dataset.cat,category:s.value}));
+ $$('[data-team]').forEach(b=>b.onclick=()=>act({action:'delete_team',code:b.dataset.team},'Team delete ചെയ്യണോ?'));
+}
+$('#login').onclick=async()=>{sessionStorage.setItem('uturn-admin-token',$('#token').value.trim());
+ try{await load();}catch(e){$('#loginMsg').textContent=e.message;sessionStorage.removeItem('uturn-admin-token');}};
+$('#logout').onclick=()=>{sessionStorage.removeItem('uturn-admin-token');location.reload();};
+$('#refresh').onclick=()=>load().catch(e=>$('#msg').textContent=e.message);
+$('#search').oninput=render;
+$$('#filters button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;$$('#filters button').forEach(x=>x.classList.toggle('active',x===b));render();});
+$('#csv').onclick=async()=>{const r=await fetch('/api/admin?format=csv',{headers:{'x-admin-token':token()}});
+ const blob=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='uturn-ramadan.csv';a.click();};
+if(token())load().catch(()=>sessionStorage.removeItem('uturn-admin-token'));
+</script></body></html>
