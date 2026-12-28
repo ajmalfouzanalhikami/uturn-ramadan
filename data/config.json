@@ -1,0 +1,31 @@
+{
+  "name": "റമദാൻ ട്രാക്കർ",
+  "brand": "Uturn Ramadan",
+  "startDate": "2027-02-08",
+  "startDateNote": "രമദാൻ ആരംഭ തീയതി ഉറപ്പിച്ച ശേഷം ഇവിടെ ചേർക്കണം. തീയതി ഇല്ലെങ്കിൽ കൗണ്ട്ഡൗൺ കാണിക്കില്ല.",
+  "tasks": [
+    {
+      "key": "fajr",
+      "label": "ഫജ്ർ"
+    },
+    {
+      "key": "quran",
+      "label": "ഖുർആൻ വായന"
+    },
+    {
+      "key": "dhikr",
+      "label": "ദിക്ർ"
+    },
+    {
+      "key": "sadaqa",
+      "label": "സ്വദഖ"
+    },
+    {
+      "key": "taraweeh",
+      "label": "തറാവീഹ്"
+    }
+  ],
+  "pointsPerTask": 10,
+  "streakBonus": 5,
+  "startDateSource": "Umm al-Qura calendar, 1 Ramadan 1448 = Monday 8 February 2027, ummulqura.org.sa annual reference 1448"
+}
