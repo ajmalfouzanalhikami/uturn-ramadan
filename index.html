@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ml" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uturn Ramadan Tracker | റമദാൻ ട്രാക്കർ</title>
+<meta name="description" content="Uturn Ramadan Tracker — daily prayers, Quran, dhikr, taraweeh, charity check-in with points, streaks and leaderboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a3d2c">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="pattern" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><span class="moon" aria-hidden="true">☾</span><div><strong>UTURN</strong><small data-i18n="brandSub">റമദാൻ ട്രാക്കർ</small></div></div>
+  <div class="top-actions">
+    <button id="langToggle" class="pill" type="button">English</button>
+    <button id="shareBtn" class="pill gold" type="button" data-i18n="share">Share</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero card">
+    <p class="kicker" data-i18n="kicker">بسم الله الرحمن الرحيم</p>
+    <h1 data-i18n="title">റമദാൻ യാത്ര ഒന്നിച്ച്</h1>
+    <p class="lede" data-i18n="lede">ഓരോ ദിവസവും check-in ചെയ്യൂ, points നേടൂ, streak നിലനിർത്തൂ. 500+ പേർക്ക് ഒന്നിച്ച് പങ്കെടുക്കാം.</p>
+    <div id="demoBadge" class="demo hidden" data-i18n="demo">Demo mode — data ഈ device-ൽ മാത്രം</div>
+    <div class="countdown">
+      <div><strong id="cdDays">–</strong><span data-i18n="days">ദിവസം</span></div>
+      <div><strong id="cdHours">–</strong><span data-i18n="hours">മണിക്കൂർ</span></div>
+      <div><strong id="cdMins">–</strong><span data-i18n="mins">മിനിറ്റ്</span></div>
+      <div><strong id="cdSecs">–</strong><span data-i18n="secs">സെക്കൻഡ്</span></div>
+    </div>
+    <p class="note" id="ramadanNote"></p>
+    <div class="stats">
+      <div><strong id="statParticipants">0</strong><span data-i18n="participants">പങ്കെടുക്കുന്നവർ</span></div>
+      <div><strong id="statToday">0</strong><span data-i18n="todayCheckins">ഇന്നത്തെ check-ins</span></div>
+      <div><strong id="statPoints">0</strong><span data-i18n="totalPoints">ആകെ points</span></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="joinCard">
+      <h2 data-i18n="joinTitle">പങ്കെടുക്കൂ</h2>
+      <p data-i18n="joinSub">പേര് മതി. Password വേണ്ട.</p>
+      <label><span data-i18n="name">പേര്</span><input id="joinName" autocomplete="name" maxlength="40" placeholder="Your name"></label>
+      <label><span data-i18n="phone">WhatsApp (optional, public അല്ല)</span><input id="joinPhone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+91..."></label>
+      <label><span data-i18n="teamCode">Team code (optional)</span><input id="joinTeam" maxlength="12" placeholder="UTURN1"></label>
+      <button id="joinBtn" class="btn gold" type="button" data-i18n="join">Join ചെയ്യൂ</button>
+      <p class="note" id="joinMsg"></p>
+      <div id="meBox" class="me hidden"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="prayerTitle">നമസ്കാര / നോമ്പ് സമയം</h2>
+      <label><span data-i18n="city">നഗരം</span>
+        <select id="citySelect">
+          <option value="Kozhikode,India">Kozhikode</option>
+          <option value="Kochi,India">Kochi</option>
+          <option value="Thiruvananthapuram,India">Thiruvananthapuram</option>
+          <option value="Makkah,Saudi Arabia">Makkah</option>
+          <option value="Madinah,Saudi Arabia">Madinah</option>
+          <option value="Riyadh,Saudi Arabia">Riyadh</option>
+          <option value="Dubai,UAE">Dubai</option>
+          <option value="Doha,Qatar">Doha</option>
+        </select></label>
+      <div id="prayerTimes" class="prayers"><p class="note" data-i18n="loading">Loading…</p></div>
+      <p class="note" data-i18n="prayerNote">Aladhan API; പ്രാദേശിക പള്ളി സമയം ഉറപ്പാക്കുക.</p>
+    </div>
+  </section>
+
+  <section class="card" id="checkinCard">
+    <div class="row"><h2 data-i18n="todayTitle">ഇന്നത്തെ check-in</h2><span id="todayDate" class="pill"></span></div>
+    <div class="progress"><div id="dayProgress"></div></div>
+    <div id="checklist" class="checklist"></div>
+    <div class="row wrap">
+      <label class="inline"><span data-i18n="quranPages">ഖുർആൻ pages</span><input id="quranPages" type="number" min="0" max="604" value="0"></label>
+      <label class="inline"><span data-i18n="dhikrCount">ദിക്റ് count</span><input id="dhikrCount" type="number" min="0" max="10000" value="0"></label>
+    </div>
+    <button id="checkinBtn" class="btn gold" type="button" data-i18n="saveCheckin">Check-in save ചെയ്യൂ</button>
+    <p class="note" id="checkinMsg"></p>
+    <div id="badges" class="badges"></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="row"><h2 data-i18n="leaderTitle">Leaderboard</h2>
+        <div class="tabs"><button class="tab active" data-scope="all" type="button" data-i18n="allRamadan">മുഴുവൻ റമദാൻ</button><button class="tab" data-scope="week" type="button" data-i18n="week">ഈ ആഴ്ച</button></div>
+      </div>
+      <ol id="leaderboard" class="leaderboard"></ol>
+      <p class="note" id="myRank"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="teamTitle">Teams</h2>
+      <p data-i18n="teamSub">Team code ഉണ്ടാക്കി സുഹൃത്തുക്കളെ ക്ഷണിക്കൂ.</p>
+      <label><span data-i18n="teamName">Team പേര്</span><input id="teamName" maxlength="40" placeholder="Family / Friends"></label>
+      <button id="createTeamBtn" class="btn" type="button" data-i18n="createTeam">Team ഉണ്ടാക്കൂ</button>
+      <p class="note" id="teamMsg"></p>
+      <ol id="teams" class="leaderboard"></ol>
+    </div>
+  </section>
+
+  <section class="card center">
+    <h2 data-i18n="shareTitle">Progress card share ചെയ്യൂ</h2>
+    <canvas id="shareCanvas" width="1080" height="1080" class="share-canvas"></canvas>
+    <div class="row center-row">
+      <button id="downloadCard" class="btn gold" type="button" data-i18n="download">Card download</button>
+      <a id="waShare" class="btn" target="_blank" rel="noopener" data-i18n="wa">WhatsApp</a>
+    </div>
+  </section>
+</main>
+<footer><p>@uturn_gram · Uturn Ramadan Tracker</p><p class="note" data-i18n="privacy">Phone number public ആയി കാണിക്കില്ല. Leaderboard-ൽ display name മാത്രം.</p></footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
