@@ -1,0 +1,24 @@
+name: Apply site update
+on:
+  push:
+    paths:
+      - 'site-*-nightly.zip'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack update
+        run: |
+          unzip -o site-*-nightly.zip
+          rm site-*-nightly.zip
+          rm .github/workflows/apply-update.yml
+      - name: Commit
+        run: |
+          git config user.name "ajmalfouzanalhikami"
+          git config user.email "commonm414@gmail.com"
+          git add -A
+          git commit -m "Nightly site refresh corrections"
+          git push
