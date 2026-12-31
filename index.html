@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>റമദാൻ ട്രാക്കർ | Uturn Ramadan</title>
-<meta name="description" content="റമദാനിലെ ദിവസേനയുള്ള ചെക്ക്-ഇൻ, പോയിന്റ്, സ്ട്രീക്ക്. ഒരു ഉപകരണത്തിൽ തന്നെ സൂക്ഷിക്കുന്നു.">
+<meta name="description" content="റമദാനിലെ ദിവസേനയുള്ള ചെക്ക്-ഇൻ, പോയിന്റ്, സ്ട്രീക്ക്, ടീമുകൾ, ലീഡർബോർഡ്. ഫോണിൽ ആപ്പായി ഇൻസ്റ്റാൾ ചെയ്യാം.">
 <meta name="theme-color" content="#0f2f28">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Uturn Ramadan">
 <link rel="stylesheet" href="/assets/style.css?v=20261231">
+<link rel="stylesheet" href="/assets/community.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">ഉള്ളടക്കത്തിലേക്ക്</a>
@@ -40,6 +47,13 @@
     </div>
   </section>
 
+  <nav class="quick-nav" aria-label="പ്രധാന ഭാഗങ്ങൾ">
+    <a href="#checkin">ചെക്ക്-ഇൻ</a>
+    <a href="#leaderboard">ലീഡർബോർഡ്</a>
+    <a href="#teams">ടീമുകൾ</a>
+    <a href="#install">ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</a>
+  </nav>
+
     <section class="count card" aria-labelledby="count-h">
       <p class="eyebrow" id="count-h">റമദാൻ വരെ</p>
       <p class="clock" data-countdown>
@@ -49,7 +63,7 @@
         <span class="unit"><b data-s>--</b><i>സെക്കൻഡ്</i></span>
       </p>
     </section>
-  <section class="tasks-sec" aria-labelledby="today-h">
+  <section class="tasks-sec" id="checkin" aria-labelledby="today-h">
     <div class="sec-head"><h2 id="today-h">ഇന്നത്തെ ചെക്ക്-ഇൻ</h2><span class="tally" data-count>0/5</span></div>
     <p class="today-summary" data-today-summary>പൂർത്തിയായി 0 · ബാക്കി 5</p>
     <ul class="tasks">
@@ -61,26 +75,58 @@
     </ul>
     <p class="status" role="status" data-status></p>
   </section>
+  <section class="community card" id="leaderboard" aria-labelledby="leaderboard-h">
+    <div class="sec-head"><h2 id="leaderboard-h">ലീഡർബോർഡ്</h2><button class="small-btn" type="button" data-refresh-board>പുതുക്കുക</button></div>
+    <p class="community-note">ചേർന്നവരുടെ പോയിന്റ് ഇവിടെ കാണാം. പേര് ലീഡർബോർഡിൽ എല്ലാവർക്കും കാണും.</p>
+    <ol class="board-list" data-board-list><li class="board-empty">ലീഡർബോർഡ് ലോഡ് ചെയ്യുന്നു.</li></ol>
+    <form class="join-form" data-join-form>
+      <h3>ലീഡർബോർഡിൽ ചേരുക</h3>
+      <label>പേര്<input name="name" type="text" maxlength="40" autocomplete="name" required placeholder="നിങ്ങളുടെ പേര്"></label>
+      <label>വിഭാഗം
+        <select name="category">
+          <option value="men">പുരുഷന്മാർ</option>
+          <option value="women">വനിതകൾ</option>
+          <option value="kids">കുട്ടികൾ</option>
+        </select>
+      </label>
+      <label>ടീം കോഡ്, ഉണ്ടെങ്കിൽ<input name="teamCode" type="text" maxlength="12" autocomplete="off" placeholder="ഉദാഹരണം: UTABC12"></label>
+      <button class="primary-btn" type="submit">ചേരുക</button>
+      <p class="form-status" role="status" data-join-status></p>
+    </form>
+  </section>
+
+  <section class="community card" id="teams" aria-labelledby="teams-h">
+    <div class="sec-head"><h2 id="teams-h">ടീമുകൾ</h2><button class="small-btn" type="button" data-refresh-teams>പുതുക്കുക</button></div>
+    <p class="community-note">ടീം ഉണ്ടാക്കി കോഡ് സുഹൃത്തുക്കൾക്ക് കൊടുക്കൂ. ചേരുമ്പോൾ ആ കോഡ് കൊടുത്താൽ അവർ ടീമിൽ ആകും.</p>
+    <ol class="board-list" data-teams-list><li class="board-empty">ടീമുകൾ ലോഡ് ചെയ്യുന്നു.</li></ol>
+    <form class="join-form" data-team-form>
+      <h3>പുതിയ ടീം ഉണ്ടാക്കുക</h3>
+      <label>ടീമിന്റെ പേര്<input name="name" type="text" maxlength="40" required placeholder="ടീമിന്റെ പേര്"></label>
+      <button class="primary-btn" type="submit">ടീം ഉണ്ടാക്കുക</button>
+      <p class="form-status" role="status" data-team-status></p>
+    </form>
+  </section>
+
+  <section class="community card" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</h2>
+    <p class="community-note">Uturn ഫോണിന്റെ ഹോം സ്ക്രീനിൽ ആപ്പ് പോലെ ചേർക്കാം. പിന്നെ ഒറ്റ ടാപ്പിൽ തുറക്കാം.</p>
+    <button class="primary-btn install-btn" type="button" data-install-btn>ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</button>
+    <p class="form-status" role="status" data-install-status></p>
+  </section>
+
   <section class="how card" aria-labelledby="how-h">
     <h2 id="how-h">എങ്ങനെ പ്രവർത്തിക്കുന്നു</h2>
     <p>ഓരോ ചെയ്ത കാര്യത്തിനും 10 പോയിന്റ്. തുടർച്ചയായ ദിവസങ്ങൾക്ക് ഓരോ ദിവസവും 5 പോയിന്റ് കൂടി.</p>
-    <p class="note">ഈ ഉപകരണത്തിൽ മാത്രമാണ് വിവരങ്ങൾ സൂക്ഷിക്കുന്നത്. ഒരു സേവനത്തിലേക്കും ഇത് അയക്കുന്നില്ല.</p>
-    <noscript><p>ചെക്ക്-ഇൻ ഉപയോഗിക്കാൻ ബ്രൗസറിൽ JavaScript വേണം. വായിക്കാൻ അത് ആവശ്യമില്ല.</p></noscript>
+    <p class="note">ചെക്ക്-ഇൻ ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കുന്നു. ലീഡർബോർഡിൽ ചേർന്നാൽ മാത്രം പേരും പോയിന്റും ലീഡർബോർഡിൽ കാണിക്കാൻ അയക്കും.</p>
+    <noscript><p>ചെക്ക്-ഇൻ, ലീഡർബോർഡ്, ടീമുകൾ എന്നിവ ഉപയോഗിക്കാൻ ബ്രൗസറിൽ JavaScript വേണം. വായിക്കാൻ അത് ആവശ്യമില്ല.</p></noscript>
   </section>
-<section id="founder" class="card" style="text-align:center;padding:2.4rem 1.2rem"><p style="letter-spacing:.15em;font-weight:800">സ്ഥാപകൻ</p><img src="/assets/founder.jpg?v=3" alt="Ajmal Fouzan Alhikami" width="160" height="160" style="width:160px;height:160px;object-fit:cover;border-radius:50%"><h2>Ajmal Fouzan Alhikami</h2><p style="max-width:560px;margin:0 auto 1.2rem;line-height:1.8">മലയാളം ഇസ്‌ലാമിക അധ്യാപകൻ, എഴുത്തുകാരൻ, പ്രഭാഷകൻ. മദീന ഇസ്‌ലാമിക് യൂണിവേഴ്സിറ്റി വിദ്യാർത്ഥി, ഹാഫിള്. റുഷ്ദ് ഇൻസ്റ്റിറ്റ്യൂട്ട് സ്ഥാപകനും ഡയറക്ടറും.</p><p><a href="https://ajmalfouzanalhikami.github.io/" target="_blank" rel="noopener">കൂടുതൽ അറിയാൻ →</a></p><p><a href="https://rushd-institute.pages.dev/">Rushd</a> · <a href="https://manaara.pages.dev/">Manara</a> · <a href="https://sidra-women.pages.dev/">Sidra</a> · <a href="https://rumman-kids.pages.dev/">Rumman</a></p></section>
+<section id="founder" class="card" style="text-align:center;padding:2.4rem 1.2rem;margin-top:2rem"><p style="letter-spacing:.15em;font-weight:800">സ്ഥാപകൻ</p><img src="/assets/founder.jpg?v=3" alt="Ajmal Fouzan Alhikami" width="160" height="160" style="width:160px;height:160px;object-fit:cover;border-radius:50%"><h2>Ajmal Fouzan Alhikami</h2><p style="max-width:560px;margin:0 auto 1.2rem;line-height:1.8">മലയാളം ഇസ്‌ലാമിക അധ്യാപകൻ, എഴുത്തുകാരൻ, പ്രഭാഷകൻ. മദീന ഇസ്‌ലാമിക് യൂണിവേഴ്സിറ്റി വിദ്യാർത്ഥി, ഹാഫിള്. റുഷ്ദ് ഇൻസ്റ്റിറ്റ്യൂട്ട് സ്ഥാപകനും ഡയറക്ടറും.</p><p><a href="https://ajmalfouzanalhikami.github.io/" target="_blank" rel="noopener">കൂടുതൽ അറിയാൻ →</a></p><p><a href="https://rushd-institute.pages.dev/">Rushd</a> · <a href="https://manaara.pages.dev/">Manara</a> · <a href="https://sidra-women.pages.dev/">Sidra</a> · <a href="https://rumman-kids.pages.dev/">Rumman</a></p></section>
 </main>
 <footer class="foot"><div class="wrap">
   <p class="tagline">Turning U into Yourself</p>
 </div></footer>
-<script>
-/* A returning visitor may still be controlled by the old service worker, which
-   can serve a cached shell that no longer matches this page. Drop it once. */
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
-  if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
-}
-</script>
 <script src="/assets/app.js?v=20261231" defer></script>
+<script src="/assets/community.js?v=1" defer></script>
 <script>window.__UTURN_POINTS=10;window.__UTURN_STREAK=5;window.__UTURN_START="2027-02-08";</script>
 </body>
 </html>
