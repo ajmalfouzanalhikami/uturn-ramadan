@@ -42,8 +42,42 @@
     if (pc) pc.textContent = pct + '%';
     var cn = document.querySelector('[data-count]');
     if (cn) cn.textContent = done + '/' + total;
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-task]'));
+    var nextBox = null;
+    boxes.forEach(function (b) {
+      var li = b.closest ? b.closest('.task') : null;
+      var stateEl = li ? li.querySelector('[data-state]') : null;
+      if (li) li.classList.toggle('is-done', b.checked);
+      if (stateEl) stateEl.textContent = b.checked ? 'പൂർത്തിയായി' : 'ബാക്കി';
+      if (!b.checked && !nextBox) nextBox = b;
+      if (li) li.classList.remove('is-next');
+    });
+    var nextLabel = '';
+    if (nextBox) {
+      var nextLi = nextBox.closest ? nextBox.closest('.task') : null;
+      if (nextLi) {
+        nextLi.classList.add('is-next');
+        var lbl = nextLi.querySelector('.t-label');
+        if (lbl) nextLabel = lbl.textContent.trim();
+        var nState = nextLi.querySelector('[data-state]');
+        if (nState) nState.textContent = 'അടുത്തത്';
+      }
+    }
+    var dateEl = document.querySelector('[data-today-date]');
+    if (dateEl) {
+      try { dateEl.textContent = new Intl.DateTimeFormat('ml-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); }
+      catch (e) { dateEl.textContent = ''; }
+    }
+    var bar = document.querySelector('[data-progress]');
+    if (bar) bar.setAttribute('aria-valuenow', String(pct));
+    var fill = document.querySelector('[data-progress-fill]');
+    if (fill) fill.style.width = pct + '%';
+    var nextEl = document.querySelector('[data-next-task]');
+    if (nextEl) nextEl.textContent = nextLabel ? 'അടുത്തത്: ' + nextLabel : 'ഇന്നത്തെ ജോലികൾ എല്ലാം പൂർത്തിയായി.';
+    var summary = document.querySelector('[data-today-summary]');
+    if (summary) summary.textContent = 'പൂർത്തിയായി ' + done + ' · ബാക്കി ' + (total - done);
     var note = document.querySelector('[data-hero-note]');
-    if (note) note.textContent = pct === 100 ? 'ഇന്നത്തെ എല്ലാ ചെക്ക്-ഇൻ പൂർത്തിയായി. അൽഹംദുലില്ലാഹ്.' : pct === 0 ? 'ഇന്ന് ആരംഭിക്കാം. ആദ്യത്തെ കാര്യം ടിക്ക് ചെയ്യൂ.' : 'ഇന്ന് ' + done + ' കാര്യം പൂർത്തിയായി, ' + (total - done) + ' ബാക്കി.';
+    if (note) note.textContent = pct === 100 ? 'ഇന്നത്തെ എല്ലാ ചെക്ക്-ഇൻ പൂർത്തിയായി. അൽഹംദുലില്ലാഹ്.' : pct === 0 ? 'ഇന്നത്തെ ജോലികൾ തുടങ്ങാം.' + (nextLabel ? ' ആദ്യം ' + nextLabel + ' ടിക്ക് ചെയ്യൂ.' : '') : 'ഇന്ന് ' + done + ' കാര്യം പൂർത്തിയായി. ' + (total - done) + ' ബാക്കിയുണ്ട്.';
   }
   document.addEventListener('change', function (e) {
     var box = e.target.closest ? e.target.closest('[data-task]') : null;
