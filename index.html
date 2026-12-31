@@ -6,7 +6,7 @@
 <title>റമദാൻ ട്രാക്കർ | Uturn Ramadan</title>
 <meta name="description" content="റമദാനിലെ ദിവസേനയുള്ള ചെക്ക്-ഇൻ, പോയിന്റ്, സ്ട്രീക്ക്. ഒരു ഉപകരണത്തിൽ തന്നെ സൂക്ഷിക്കുന്നു.">
 <meta name="theme-color" content="#0f2f28">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261231">
 </head>
 <body>
 <a class="skip" href="#main">ഉള്ളടക്കത്തിലേക്ക്</a>
@@ -31,7 +31,13 @@
         <p><span class="k">ദിവസങ്ങൾ</span><strong data-days>0</strong></p>
       </div>
     </div>
-    <p class="hero-note" data-hero-note>ഇന്ന് ആരംഭിക്കാം.</p>
+    <div class="reminder" data-reminder>
+      <p class="reminder-title">ഇന്നത്തെ ഓർമ്മപ്പെടുത്തൽ</p>
+      <p class="reminder-date" data-today-date></p>
+      <p class="hero-note" data-hero-note>ഇന്നത്തെ ജോലികൾ തുടങ്ങാം. ആദ്യം ഫജ്ർ ടിക്ക് ചെയ്യൂ.</p>
+      <div class="progress" role="progressbar" aria-label="ഇന്നത്തെ പുരോഗതി" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress><span data-progress-fill></span></div>
+      <p class="reminder-next" data-next-task>അടുത്തത്: ഫജ്ർ</p>
+    </div>
   </section>
 
     <section class="count card" aria-labelledby="count-h">
@@ -45,12 +51,13 @@
     </section>
   <section class="tasks-sec" aria-labelledby="today-h">
     <div class="sec-head"><h2 id="today-h">ഇന്നത്തെ ചെക്ക്-ഇൻ</h2><span class="tally" data-count>0/5</span></div>
+    <p class="today-summary" data-today-summary>പൂർത്തിയായി 0 · ബാക്കി 5</p>
     <ul class="tasks">
-      <li class="task"><label><input type="checkbox" data-task="fajr"><span class="tick" aria-hidden="true"></span><span class="t-label">ഫജ്ർ</span></label></li>
-      <li class="task"><label><input type="checkbox" data-task="quran"><span class="tick" aria-hidden="true"></span><span class="t-label">ഖുർആൻ വായന</span></label></li>
-      <li class="task"><label><input type="checkbox" data-task="dhikr"><span class="tick" aria-hidden="true"></span><span class="t-label">ദിക്ർ</span></label></li>
-      <li class="task"><label><input type="checkbox" data-task="sadaqa"><span class="tick" aria-hidden="true"></span><span class="t-label">സ്വദഖ</span></label></li>
-      <li class="task"><label><input type="checkbox" data-task="taraweeh"><span class="tick" aria-hidden="true"></span><span class="t-label">തറാവീഹ്</span></label></li>
+      <li class="task"><label><input type="checkbox" data-task="fajr"><span class="tick" aria-hidden="true"></span><span class="t-label">ഫജ്ർ</span><span class="t-state" data-state>ബാക്കി</span></label></li>
+      <li class="task"><label><input type="checkbox" data-task="quran"><span class="tick" aria-hidden="true"></span><span class="t-label">ഖുർആൻ വായന</span><span class="t-state" data-state>ബാക്കി</span></label></li>
+      <li class="task"><label><input type="checkbox" data-task="dhikr"><span class="tick" aria-hidden="true"></span><span class="t-label">ദിക്ർ</span><span class="t-state" data-state>ബാക്കി</span></label></li>
+      <li class="task"><label><input type="checkbox" data-task="sadaqa"><span class="tick" aria-hidden="true"></span><span class="t-label">സ്വദഖ</span><span class="t-state" data-state>ബാക്കി</span></label></li>
+      <li class="task"><label><input type="checkbox" data-task="taraweeh"><span class="tick" aria-hidden="true"></span><span class="t-label">തറാവീഹ്</span><span class="t-state" data-state>ബാക്കി</span></label></li>
     </ul>
     <p class="status" role="status" data-status></p>
   </section>
@@ -73,7 +80,7 @@ if ('serviceWorker' in navigator) {
   if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
 }
 </script>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=20261231" defer></script>
 <script>window.__UTURN_POINTS=10;window.__UTURN_STREAK=5;window.__UTURN_START="2027-02-08";</script>
 </body>
 </html>
