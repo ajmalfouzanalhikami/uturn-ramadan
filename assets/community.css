@@ -1,0 +1,28 @@
+/* Uturn community sections: leaderboard, teams, install. */
+.quick-nav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.quick-nav a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--accent-ink);font-weight:700;text-align:center;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.quick-nav a:focus-visible,.small-btn:focus-visible,.primary-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.community{margin-top:2rem;padding:1.4rem 1.1rem;scroll-margin-top:84px}
+.tasks-sec{scroll-margin-top:84px}
+.community h2{font-family:var(--display);font-weight:500;font-size:1.25rem;margin:0}
+.community h3{font-size:1rem;margin:1.2rem 0 .7rem}
+.community-note{color:var(--ink-2);font-size:.92rem;margin:.6rem 0 1rem}
+.board-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.board-list li{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:.75rem .9rem}
+.board-rank{font-weight:800;color:var(--accent-ink);min-width:1.6rem}
+.board-name{font-weight:700;flex:1 1 8rem;overflow-wrap:anywhere}
+.board-meta{color:var(--ink-2);font-size:.85rem}
+.board-points{font-weight:800;font-variant-numeric:tabular-nums}
+.board-empty{color:var(--ink-2);justify-content:center;text-align:center}
+.join-form{display:grid;gap:.8rem}
+.join-form label{display:grid;gap:.35rem;font-size:.92rem;font-weight:600}
+.join-form input,.join-form select{min-height:50px;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;padding:.65rem .8rem}
+.primary-btn{min-height:52px;border:0;border-radius:14px;background:var(--accent);color:var(--surface);font:inherit;font-weight:800;cursor:pointer;padding:.7rem 1rem}
+.small-btn{min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent-ink);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;padding:.45rem .9rem}
+.install-btn{width:100%}
+.form-status{margin:0;color:var(--accent-ink);font-size:.92rem;overflow-wrap:anywhere}
+.form-status:empty{display:none}
+@media (min-width:40rem){
+  .quick-nav{grid-template-columns:repeat(4,1fr)}
+  .community{padding:1.6rem 1.4rem}
+}
