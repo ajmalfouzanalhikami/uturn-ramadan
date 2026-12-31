@@ -1,0 +1,84 @@
+name: Optimize images
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/optimize-images.yml'
+      - '**/*.jpg'
+      - '**/*.jpeg'
+      - '**/*.png'
+      - '**/*.webp'
+permissions:
+  contents: write
+jobs:
+  optimize:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compress large images
+        run: |
+          pip install --quiet Pillow
+          python3 - << 'PY'
+          import os
+          from PIL import Image
+          SKIP = ('icon', 'favicon', 'apple-touch')
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'dist')]
+              for name in files:
+                  path = os.path.join(root, name)
+                  ext = os.path.splitext(name)[1].lower()
+                  if ext not in ('.jpg', '.jpeg', '.png', '.webp'):
+                      continue
+                  if any(s in name.lower() for s in SKIP):
+                      continue
+                  before = os.path.getsize(path)
+                  if before < 25000:
+                      continue
+                  if ext == '.png' and before < 40000:
+                      continue
+                  try:
+                      im = Image.open(path)
+                      im.load()
+                  except Exception as e:
+                      print('skip', path, e)
+                      continue
+                  if im.width > 1400 or im.height > 1600:
+                      im.thumbnail((1400, 1600), Image.LANCZOS)
+                  tmp = path + '.tmp'
+                  try:
+                      if ext in ('.jpg', '.jpeg'):
+                          im.convert('RGB').save(tmp, 'JPEG', quality=76, optimize=True, progressive=True)
+                      elif ext == '.webp':
+                          im.save(tmp, 'WEBP', quality=72, method=6)
+                      else:
+                          if im.mode in ('RGBA', 'LA', 'P'):
+                              im = im.convert('RGBA').quantize(colors=256, method=Image.FASTOCTREE)
+                          else:
+                              im = im.convert('RGB').quantize(colors=256)
+                          im.save(tmp, 'PNG', optimize=True)
+                  except Exception as e:
+                      print('fail', path, e)
+                      if os.path.exists(tmp):
+                          os.remove(tmp)
+                      continue
+                  after = os.path.getsize(tmp)
+                  if after < before * 0.92:
+                      os.replace(tmp, path)
+                      print(path, before, '->', after)
+                  else:
+                      os.remove(tmp)
+                      print('keep', path, before, after)
+          PY
+      - name: Commit compressed images
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u
+          if git diff --cached --quiet; then
+            echo 'No image changes'
+          else
+            git commit -m 'Compress site images for faster loading'
+            git push
+          fi
